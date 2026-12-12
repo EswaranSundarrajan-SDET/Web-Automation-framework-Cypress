@@ -1,0 +1,6 @@
+import {When,Then} from '@badeball/cypress-cucumber-preprocessor';
+import {ApiClient} from '../../framework/api/ApiClient';
+const data=()=>({firstname:'Cypress-'+Date.now(),lastname:'Demo',totalprice:100,depositpaid:true,bookingdates:{checkin:'2027-01-01',checkout:'2027-01-02'},additionalneeds:'Breakfast'});
+When('I create a unique booking',()=>{new ApiClient().post<{bookingid:number}>('/booking',data()).then(r=>{expect(r.status).to.eq(200);cy.wrap(r.body.bookingid).as('bookingId');});});
+Then('the booking can be replaced and partially updated',()=>{const api=new ApiClient();cy.get<number>('@bookingId').then(id=>{api.post<{token:string}>('/auth',{username:'admin',password:'password123'}).then(auth=>{expect(auth.status).to.eq(200);expect(auth.body.token).to.be.a('string');const headers={Cookie:'token='+auth.body.token};api.put<{totalprice:number}>('/booking/'+id,{...data(),totalprice:200},headers).then(r=>{expect(r.status).to.eq(200);expect(r.body.totalprice).to.eq(200);});api.patch<{totalprice:number}>('/booking/'+id,{totalprice:300},headers).then(r=>{expect(r.status).to.eq(200);expect(r.body.totalprice).to.eq(300);});});});});
+Then('an unauthenticated update is rejected',()=>{cy.get<number>('@bookingId').then(id=>{new ApiClient().patch('/booking/'+id,{totalprice:400}).then(r=>{expect(r.status).to.eq(403);});});});
