@@ -1,4 +1,4 @@
-FROM cypress/included:14.5.0
+FROM cypress/included:16.5.1
 WORKDIR /app
 COPY package*.json ./
 RUN npm install
