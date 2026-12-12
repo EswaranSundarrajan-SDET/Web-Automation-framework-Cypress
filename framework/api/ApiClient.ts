@@ -1,9 +1,9 @@
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH';
 // Generic transport; business endpoints belong in test clients.
 export class ApiClient {
-  constructor(private readonly baseUrl: string = Cypress.env('apiBaseUrl')) {}
+  constructor(private readonly baseUrl: string = 'https://restful-booker.herokuapp.com') {}
   request<T>(method: HttpMethod, path: string, body?: object, headers: Record<string,string> = {}) {
-    return cy.request<T>({method,url: this.baseUrl.replace(/\/$/,'') + '/' + path.replace(/^\//,''),body,headers,failOnStatusCode:false,retryOnNetworkFailure:method==='GET',retryOnStatusCodeFailure:false,log:false});
+    return cy.env(['apiBaseUrl']).then(env => cy.request<T>({method,url: (env.apiBaseUrl || this.baseUrl).replace(/\/$/,'') + '/' + path.replace(/^\//,''),body,headers,failOnStatusCode:false,retryOnNetworkFailure:method==='GET',retryOnStatusCodeFailure:false,log:false}));
   }
   get<T>(path:string,headers?:Record<string,string>) {return this.request<T>('GET',path,undefined,headers);}
   post<T>(path:string,body:object,headers?:Record<string,string>) {return this.request<T>('POST',path,body,headers);}
