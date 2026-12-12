@@ -1,5 +1,5 @@
 name: Cross browser UI
-on: [workflow_dispatch]
+on: [push, workflow_dispatch]
 jobs:
   ui:
     runs-on: ubuntu-latest
