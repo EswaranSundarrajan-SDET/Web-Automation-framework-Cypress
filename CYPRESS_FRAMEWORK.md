@@ -9,4 +9,4 @@ CI runs UI and API suites concurrently. Cucumber HTML/JSON and JUnit output are 
 The generic API transport has no booking-specific logic. Mutating requests are not automatically retried by the transport. Scenario retries can still repeat mutations; design isolated test data before adding write scenarios.
 Cypress manages browser lifecycle and retries queries. Fallback selectors must be explicitly approved and unique. Native multiple windows and closed shadow roots are not supported by these helpers.
 ## Current coverage
-Login positive/negative and booking list. Additional controls, authentication, write scenarios, Docker, lockfile and security validation remain to be completed.
+Login positive/negative, dropdown, confirmation, booking list, create/replace/patch and unauthorized update. OAuth client credentials cache refreshes before expiry. Docker and cross-browser workflows are configured. CI results, dependency lockfile and report inspection remain acceptance gates. Public demo writes create isolated records but do not delete them.
