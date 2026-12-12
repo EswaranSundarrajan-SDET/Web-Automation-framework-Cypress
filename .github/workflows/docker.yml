@@ -1,0 +1,14 @@
+name: Docker validation
+on: [push, workflow_dispatch]
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t cypress-framework .
+      - run: mkdir -p reports && docker run --rm -v "$PWD/reports:/app/reports" cypress-framework
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docker-reports
+          path: reports/
