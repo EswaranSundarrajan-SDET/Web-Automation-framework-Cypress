@@ -1,0 +1,38 @@
+{
+  "name": "web-automation-framework-cypress",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:all": "cypress run",
+    "test:ui": "cypress run --spec 'automation-tests/ui/**/*.feature'",
+    "test:api": "cypress run --spec 'automation-tests/api/**/*.feature'",
+    "test:smoke": "cypress run --env tags=@smoke",
+    "test:regression": "cypress run --env tags=@regression",
+    "typecheck": "tsc --noEmit",
+    "security": "npm audit --audit-level=high"
+  },
+  "devDependencies": {
+    "cypress": "^14.5.0",
+    "typescript": "^5.8.3",
+    "@badeball/cypress-cucumber-preprocessor": "^22.0.0",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.4",
+    "esbuild": "^0.25.0",
+    "ajv": "^8.17.1",
+    "@types/node": "^22.0.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": [
+      "automation-tests/[filepath].ts",
+      "automation-tests/**/*.steps.ts",
+      "framework/support/hooks.ts"
+    ],
+    "json": {
+      "enabled": true,
+      "output": "reports/cucumber.json"
+    },
+    "html": {
+      "enabled": true,
+      "output": "reports/cucumber.html"
+    }
+  }
+}
